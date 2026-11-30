@@ -10,7 +10,6 @@ Magic button to Mark (Seams, Sharp), Set TD, Pack and Sort processed Islands. Ze
 
 ## Basic rules:
 
-- The operator does not work in the **UV Sync Selection Off** mode of the **UV Editor**.
 - The properties of the operator show the current selection mode. It matches Blender's selection mode.
 - Use only a single mesh selection Mode (Vert, Edge or Face). Multiple Selection Modes will not work (Vert + Edge, etc.).
 - The operator works the same way in the **UV Editor** and in the **3D Viewport**.
