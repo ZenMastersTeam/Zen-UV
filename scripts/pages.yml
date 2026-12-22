@@ -1,0 +1,213 @@
+# Keys are Markdown source paths without .md. Forum links use stable Discourse topic IDs.
+index:
+  title: Zen UV for Blender – UV Unwrapping and Packing
+  description: Learn to mark seams, unwrap meshes, stack UV islands and pack textures in Blender. Start with installation or follow the Emergency Light tutorial.
+  guides: [installation, tutorial, user_interface]
+  issues: {449: "Do I need the Zen UV Core Library?"}
+  examples: {555: Unwrap a mesh with existing seams, 544: Keep texel density while packing}
+installation:
+  title: Install and Update Zen UV in Blender
+  description: Install Zen UV in Blender, set up the optional Core Library, update the extension and check that Zen Relax can run on your system.
+  guides: [addon_prefs, troubleshooting]
+  issues:
+    172: Installing a Zen Bundle purchase from Superhive
+    449: "Why does the Core Library button say Unregister?"
+    530: Zen Relax reports a Win32 application error
+user_interface:
+  title: Zen UV Panels, Menus and Shortcuts
+  description: Find the Zen UV Combo Panel, open the pie menu and pop-up, arrange tools in the Blender sidebar and save operator settings as defaults.
+  guides: [preferences, favourites]
+  issues: {193: Tools missing in the UV Editor, 535: Modifier keys ignored in the pie menu}
+  examples: {390: Fit the panels into a narrow sidebar, 47: Keep Unwrap and Quadrify settings after restarting}
+youtube_videos:
+  title: Zen UV Video Tutorials for Blender
+  description: Watch Zen UV tools in action, then follow a step-by-step Blender project or open example scenes from the Help panel.
+  guides: [tutorial, help]
+  examples: {439: Find the manual and example files in Blender}
+tutorial:
+  title: Blender UV Mapping Tutorials for Beginners
+  description: Start with the Emergency Light project to learn how seams, UV islands and texture scale fit together in a game asset workflow. Choose English, Ukrainian or Russian.
+  guides: [tutorial/emergency_light/emergency_light_eng, youtube_videos]
+  examples: {447: Unwrap a low-poly rock before baking normals, 500: Unwrap a slotted cylinder as a strip and a cap}
+tutorial/emergency_light/emergency_light_eng:
+  title: Unwrap an Emergency Light in Blender
+  description: Follow the Emergency Light project in English. Prepare a game asset for texturing in Blender as you mark seams, unwrap the mesh and arrange its UV islands.
+  guides: [unwrap, texel_density, pack]
+  examples: {500: Unwrap a cylinder as a strip and a cap}
+tutorial/emergency_light/emergency_light_ukr:
+  title: "UV-розгортка аварійного ліхтаря у Blender"
+  description: Створіть UV-розгортку аварійного ліхтаря за допомогою Zen UV у Blender. Крок за кроком розмітьте шви й підготуйте ігрову модель до текстурування.
+  language: uk
+tutorial/emergency_light/emergency_light_rus:
+  title: "UV-развёртка аварийного фонаря в Blender"
+  description: Создайте UV-развёртку аварийного фонаря с помощью Zen UV в Blender. Разметьте швы и подготовьте игровую модель к текстурированию по пошаговому руководству.
+  language: ru
+adv_uv-maps:
+  title: Manage UV Maps and UDIM Tiles in Blender
+  description: Duplicate, rename and synchronize UV maps across Blender objects. Transfer UVs between meshes and manage UDIM tiles with Advanced UV Maps.
+  guides: [seam_groups, select]
+  issues: {415: Transferred UVs land on the wrong faces, 479: UV channels change order after export}
+  examples: {540: Transfer UVs to a modified LOD mesh, 421: Add missing UDIM tiles}
+seam_groups:
+  title: Store Multiple Seam Layouts in Blender
+  description: Save different seam selections on one mesh with Zen UV Seam Groups. Learn when to store a selection and how to apply the active group.
+  guides: [adv_uv-maps, unwrap]
+  issues: {549: Mirror Seams skips edges}
+  examples: {495: Keep separate lightmap and material seams, 388: Rebuild seams from UV borders}
+unwrap:
+  title: Mark UV Seams and Sharp Edges in Blender
+  description: Set up marking rules for seams and sharp edges, use Mark by Angle and control which parts of your mesh are ready for unwrapping.
+  guides: [seam_groups, unwrap/zen_unwrap, unwrap/auto_unwrap]
+  issues: {66: Find Global Mark Settings in Zen UV 5, 407: Mark by Angle gives different seams}
+  examples: {578: Turn UV borders into sharp edges, 393: Keep only interior seam cuts}
+unwrap/zen_unwrap:
+  title: Zen Unwrap – Seams and Packing
+  description: See how Zen Unwrap responds to selected faces, edges and islands in Blender. Control marking, texture scale, packing and the sorting of finished islands.
+  guides: [unwrap, texel_density, pack]
+  issues: {546: Slow unwrapping on a high-poly model, 423: Finished islands move outside the tile}
+  examples: {555: Use existing seams, 446: Re-unwrap only part of a mesh}
+unwrap/auto_unwrap:
+  title: Auto Unwrap with Ministry of Flat
+  description: Configure the Ministry of Flat engine in Zen UV. Adjust mesh preprocessing, automatic cuts, texel density and postprocessing for your Blender model.
+  guides: [installation, unwrap/zen_unwrap]
+  issues: {550: Find Ministry of Flat on an offline PC, 87: Auto Unwrap is missing on macOS}
+select:
+  title: Select UV Islands, Borders and Faces
+  description: Use Zen UV selection tools to isolate islands, find UV borders and inspect parts of a Blender mesh that need cleanup before packing.
+  guides: [unwrap, adv_uv-maps]
+  issues: {570: Selecting a border highlights the cylinder cap, 489: The L key stops selecting whole islands}
+  examples: {561: Find islands crossing UDIM boundaries, 458: Select faces inside marked seams}
+transform_sys/panels_and_description:
+  title: UV Transform Tools in Blender
+  description: Compare Zen UV transform panels in the 3D Viewport and UV Editor. Choose a tool for moving, aligning, fitting or reshaping islands.
+  guides: [transform_sys/unified_transform_sys, transform_sys/independent_ops, transform_tool]
+  issues: {49: Restore missing transform icons}
+  examples: {412: Rotate separately and move as a group}
+transform_sys/independent_ops:
+  title: Quadrify, Relax and Reshape UV Islands
+  description: Straighten quad strips, relax organic UVs and reshape Blender UV islands. Learn how the selection and pinned vertices affect each operator.
+  guides: [transform_sys/panels_and_description, unwrap/zen_unwrap]
+  issues: {568: Quadrify leaves a curved strip, 459: Zen Relax reports multiple loops}
+  examples: {440: Turn a flat ring into a straight strip, 406: Straighten a leaf and keep its taper}
+transform_sys/unified_transform_sys:
+  title: Unified UV Transforms and Pivot Controls
+  description: Use the Universal Control Panel to move, rotate, scale and fit UV selections. Choose how transformations apply to individual islands or a group.
+  guides: [transform_sys/advanced_operators, transform_tool]
+  issues: {574: Fit to UV Area leaves empty space}
+  examples: {454: Center different shapes on one point, 562: Match the height of a reference island}
+transform_sys/advanced_operators:
+  title: Advanced UV Transforms and Shortcuts
+  description: Call individual Zen UV transform operators directly in Blender. Set up repeatable moves, rotations and alignment operations with dedicated shortcuts.
+  guides: [transform_sys/unified_transform_sys, favourites]
+  issues: {467: A shortcut runs Stitch in the UV Editor}
+  examples: {554: Bind a 90° rotation to one shortcut, 422: Randomize positions on one axis}
+stack:
+  title: Stack and Unstack UV Islands in Blender
+  description: Stack matching UV shells to share texture space, select linked copies and unstack islands when they need separate texture areas.
+  guides: [select, pack]
+  issues: {502: Check for folded or stretched faces after stacking}
+  examples: {532: Stack six cube faces onto one square, 538: Pack stacked islands together, 402: Unstack into separate tiles}
+texel_density:
+  title: Measure and Match Texel Density in Blender
+  description: Measure the pixel density of selected UVs, apply a target texture scale and use presets and color displays to compare multiple assets.
+  guides: [checker, pack]
+  issues: {566: Density changes after scaling a modular mesh, 477: UV stretch with the correct density}
+  examples: {389: Choose a game asset density, 460: Match the scale of several objects}
+checker:
+  title: Check UV Stretch with Checker Textures
+  description: Apply a checker texture to Blender materials, adjust its scale and inspect UV distortion before removing the checker from the scene.
+  guides: [texel_density, transform_tool]
+  issues: {408: The checker turns magenta, 472: One object has no checker}
+  examples: {521: Tile and rotate a custom checker, 437: Remove checker nodes from materials}
+pack:
+  title: Pack UV Islands in Blender
+  description: Choose a packing engine in Zen UV, set margins and exclude islands from packing. Compare examples for pinned shells, texture scale and UDIM tiles.
+  guides: [texel_density, stack, adv_uv-maps]
+  issues: {527: Large gaps around curved islands, 61: UVPackmaster properties not found}
+  examples: {518: Pack around pinned islands, 544: Preserve texel density, 556: Target a specific UDIM tile}
+preferences:
+  title: Zen UV Preferences Panel and Presets
+  description: Open Zen UV keymaps from the Blender sidebar and find the controls for managing operator defaults and preferences.
+  guides: [addon_prefs, user_interface]
+  issues: {531: Preferences disappear on a new computer}
+  examples: {40: Reset an operator to its defaults}
+transform_tool:
+  title: Transform UVs with the Zen UV Gizmo
+  description: Move, rotate, orient, scale and fit UVs with the Zen UV gizmo in Blender’s 3D Viewport and UV Editor. Work with islands or individual mesh elements.
+  guides: [touch_tool, transform_sys/unified_transform_sys]
+  issues: {483: Nearby islands move when dragging one}
+  examples: {478: Orient the long sides vertically}
+touch_tool:
+  title: Zen UV Touch Tool in the Blender UV Editor
+  description: Transform UV selections directly in the UV Editor using the Touch Tool. Find its settings and learn how the handles change the active operation.
+  guides: [transform_tool, user_interface]
+  issues: {576: "Where are the Touch Tool settings?", 488: Hide the red frame and handles}
+favourites:
+  title: Build a Custom Zen UV Favourites Panel
+  description: Add frequently used Blender tools to Zen UV Favourites and organize them into a panel that fits your workflow.
+  guides: [user_interface, user_script]
+  issues: {512: A favourite fails after switching to an extension, 533: Restore the default favourites}
+  examples: {462: Add the UV-Packer panel, 545: Add Average Islands Scale}
+trimsheet:
+  title: Trim Sheets for Blender Game Assets
+  description: Learn how reusable texture strips add detail to environment models, then create a trim sheet and fit UV islands to its regions in Zen UV.
+  guides: [trimsheet_creation, trimsheet_operators, trimsheet_hotspot]
+  issues: {413: Trims disappear when switching images}
+  examples: {520: Build a trim sheet from existing UVs, 537: Keep the grain straight across a split}
+trimsheet_creation:
+  title: Create and Manage Trim Sheets
+  description: Define trims in Blender, organize the trim list and move trim sheet data between projects. Learn where Zen UV stores your trims.
+  guides: [trimsheet, trimsheet_operators]
+  issues: {473: Trim settings are read-only, 559: An imported SVG is misaligned}
+  examples: {450: Reorder or sort the trim list, 425: Find an imported DECALmachine sheet}
+trimsheet_operators:
+  title: Fit and Align UV Islands to Trims
+  description: Move, rotate, flip and scale UVs inside a trim. Set the processing order and adjust how selected islands fit the target region.
+  guides: [trimsheet_creation, trimsheet_hotspot]
+  issues: {548: The preview selects a trim without moving the island}
+  examples: {575: Fit by the shorter side, 577: Keep a consistent inset}
+trimsheet_hotspot:
+  title: Automate Trim Placement with Hotspot
+  description: Match Blender UV islands to trims by shape, size or tags. Control how Zen UV Hotspot Mapping chooses between candidate regions.
+  guides: [trimsheet_operators, texel_density]
+  issues: {511: Hotspot keeps picking the same trim, 534: Narrow islands get a different texel density}
+  examples: {124: Work with trim boundaries}
+addon_prefs:
+  title: Configure Zen UV Add-on Preferences
+  description: Change Blender keymaps, choose which Zen UV modules appear and customize the interface, update checks and Sticky UV Editor settings.
+  guides: [preferences, user_script, sticky_uv_editor]
+  issues: {475: Slow Blender startup during update checks, 467: Shortcuts behave differently between editors}
+sticky_uv_editor:
+  title: Set Up the Sticky UV Editor
+  description: Open a UV Editor next to the Blender viewport using Zen UV’s shortcut or widget. Configure where it opens and how to return to the original layout.
+  guides: [addon_prefs, user_interface]
+user_script:
+  title: Customize Zen UV with a Python User Script
+  description: Run a user script after Zen UV loads to customize operator defaults and Blender interface settings without editing the add-on source.
+  guides: [addon_prefs, favourites]
+  issues: {572: Arrange Islands works in the panel but fails in Python}
+  examples: {474: Check whether trims belong to the scene or image}
+help:
+  title: Zen UV Help, Example Scenes and Support
+  description: Find the manual, open example scenes, check the Zen UV Core Library version and enable Blender’s online access for downloads.
+  guides: [installation, troubleshooting, tutorial]
+  examples: {439: Locate example files inside Blender}
+troubleshooting:
+  title: Troubleshoot Zen UV Installation and Shortcuts
+  description: Resolve common Zen UV setup problems, change default shortcuts and understand Blender version warnings. Find help for organic UV unwrapping.
+  guides: [installation, addon_prefs, help]
+  issues: {513: Isolate an add-on conflict, 449: Check the Core Library status, 535: Modifier keys do not work in the pie menu}
+  examples: {476: Unwrap a dense organic sculpt}
+changelog:
+  title: Zen UV Release Notes and Version History
+  description: Browse Zen UV releases by version and date to check new Blender support, changes to UV tools and fixes before updating your installation.
+  guides: [installation, troubleshooting]
+credits:
+  title: Zen UV Credits and Contributors
+  description: Meet the people behind Zen UV for Blender and the contributors who helped develop its tools, tutorials and documentation.
+our_addons:
+  title: Zen Masters Blender Add-ons and Zen Bundle
+  description: Explore the Zen Masters tools for Blender and compare the add-ons in the Zen Bundle for UV editing, selection and modeling workflows.
+recommended_addons:
+  title: Recommended Blender Add-ons for Artists
+  description: Browse Blender add-ons recommended by Zen Masters. Use the catalog to find tools that complement your modeling, texturing and UV workflows.

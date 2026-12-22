@@ -4,3 +4,39 @@
     display: table !important;
     width: auto !important;
 }
+
+/* Keep help links in the document flow, outside the article navigation. */
+.rst-content .zen-guides {
+    border-top: 2px solid #2980b9;
+    margin: 2.5rem 0 1.5rem;
+    padding-top: 1.25rem;
+}
+.zen-guides-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 0 1.5rem;
+}
+.rst-content .zen-guides h2 {
+    font-size: 1.12rem;
+    margin: 0 0 .65rem;
+}
+.rst-content .zen-guides ul {
+    margin: 0 0 1.25rem;
+}
+.rst-content .zen-guides ul li {
+    line-height: 1.45;
+    margin: 0 0 .4rem 1.2rem;
+    overflow-wrap: anywhere;
+}
+.rst-content .zen-guides a {
+    color: #17689b;
+}
+.rst-content .zen-guides a:hover,
+.rst-content .zen-guides a:focus-visible {
+    text-decoration: underline;
+}
+.rst-content .zen-forum {
+    display: inline-block;
+    font-weight: 600;
+    padding: .5rem 0;
+}
