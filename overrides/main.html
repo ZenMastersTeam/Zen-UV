@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block htmltitle %}
+  {% if page %}<title>{{ manual_title | e }}</title>{% else %}{{ super() }}{% endif %}
+{% endblock %}
+
+{% block extrahead %}
+  {{ super() }}
+  {% if page %}
+    {# ReadTheDocs already emits a description for a top-level homepage. #}
+    {% if not page.is_homepage %}<meta name="description" content="{{ manual_description | e }}">{% endif %}
+    <meta property="og:title" content="{{ manual_title | e }}">
+    <meta property="og:description" content="{{ manual_description | e }}">
+    <meta property="og:url" content="{{ page.canonical_url | e }}">
+    <meta property="og:type" content="article">
+  {% endif %}
+{% endblock %}
+
+{% macro discussions(label, topics) %}
+  {% if topics %}
+    <div>
+      <h2>{{ label }}</h2>
+      <ul>
+        {% for id, text in topics.items() %}
+          <li><a href="https://support.zenmasters.team/t/{{ id }}">{{ text | e }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+{% endmacro %}
+
+{% block content %}
+  {% if manual_links.language %}<div lang="{{ manual_links.language }}">{% endif %}
+  {{ super() }}
+  {% if manual_links.language %}</div>{% endif %}
+  {% if related_guides or manual_links.issues or manual_links.examples %}
+    <aside id="further-reading" class="zen-guides" aria-label="Further reading">
+      <div class="zen-guides-grid">
+        {% if related_guides %}
+          <div>
+            <h2>Related Guides</h2>
+            <ul>
+              {% for path, title in related_guides %}
+                <li><a href="{{ path | url }}">{{ title | e }}</a></li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+        {{ discussions("Common Issues", manual_links.issues) }}
+      </div>
+      {{ discussions("More Examples", manual_links.examples) }}
+      <a class="zen-forum" href="https://support.zenmasters.team/c/zenuv/5">Browse the Zen UV support forum <span aria-hidden="true">→</span></a>
+    </aside>
+  {% endif %}
+{% endblock %}

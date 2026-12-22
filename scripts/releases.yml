@@ -1,0 +1,43 @@
+# Version labels come from navigation, including the historic 3.1.0.4 filename mismatch.
+"5.4.1": Blender 5.3 compatibility, floating panels and performance improvements
+"5.4.0": the new Stack system, Pack Outside Trims and automatic seam creation
+"5.3.3": fixes for presets, text blocks in Favourites and manual overlay updates
+"5.3.2": displaying seams in Object Mode
+"5.3.1": Blender 5.1 support and hotfixes
+"5.3.0": Colored Islands and UV Background Mask display modes
+"5.2.1": a fix for crashes while baking in the background
+"5.2.0": support for Blender 5.0
+"5.1.0": the move from a legacy Blender add-on to an extension
+"5.0.3": a Sticky UV Editor fix when the Tools panel is hidden
+"5.0.2": UVPackmaster 3.4.0 support and a fix for fitting multiple objects
+"5.0.1": importing and exporting preferences and using pins with Reshape Island
+"5.0.0": the new Touch Tool for direct transformations in the UV Editor
+"4.5.4": support for UVPackmaster 3.3.3
+"4.5.2": Blender 4.3 compatibility
+"4.5.1": a Select Seam fix for objects without UV maps in the 3D View
+"4.5.0": grouping Zen add-ons into a shared Blender sidebar tab
+"4.4.2": support for Blender 4.2
+"4.4.1": faster Quadrify processing
+"4.4": the Quick Favorites panel
+"4.3": UDIM tools, seam display and UV border previews
+"4.2.1": Blender 4.0 support and bug fixes
+"4.2": redesigned Texel Density and Advanced UV Maps tools
+"4.1": Unwrap in Place and displaying selected islands with UV Sync off
+"4.0.1": changing operator settings before running Zen Unwrap
+"4.0": a compact interface and the trim sheet system
+"3.1.0.4": fixes for UV map limits, low-poly unwrapping and stacking
+"3.1.0.2": Zen Unwrap settings, Unfold Vertices and Seams Switch
+"3.0.2": pie menu assistance and workflow improvements
+"3.0.1": opening operator documentation from Blender
+"3.0": the Relax operator for organic models
+"2.2.3": UVPackmaster 3 integration and a rewritten Pack operator
+"2.2.2": Blender 3.0 compatibility and Orient by Selected improvements
+"2.2.1": texel density presets and grid distribution with Arrange
+"2.2": transforming UV elements and the Sticky UV Editor
+"2.1.3": fixes for Seam Groups when working with multiple objects
+"2.1": automatic and manual UV stacking
+"2.0": Hard Ops integration and Seam Groups
+"1.92": working with UV tools in Object Mode
+"1.9": editing multiple objects and managing finished islands
+"1.8": unwrapping selected faces with Selected Only
+"1.7": the bug fix and accompanying video

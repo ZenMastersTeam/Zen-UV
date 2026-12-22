@@ -1,5 +1,8 @@
 site_name: Zen UV 5.4 for Blender
+site_url: https://zenmastersteam.github.io/Zen-UV/
 site_description: Zen UV for Blender Documentation
+hooks:
+    - scripts/manual.py
 nav:
     - Getting Started:
         - Introduction: index.md
@@ -96,6 +99,7 @@ site_dir: docs
 
 theme:
     name: readthedocs
+    custom_dir: overrides
     navigation_depth: 8
     analytics:
         gtag: 'G-7XHJ910WF8'
