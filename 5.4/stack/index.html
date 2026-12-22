@@ -3,9 +3,10 @@
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://zenmastersteam.github.io/Zen-UV/latest/stack/" />
       <link rel="shortcut icon" href="../img/favicon.ico" />
-    <title>Stack - Zen UV 5.4 for Blender</title>
+  <title>Stack and Unstack UV Islands in Blender | Zen UV</title>
+
     <link rel="stylesheet" href="../css/theme.css" />
     <link rel="stylesheet" href="../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
@@ -17,14 +18,24 @@
         // Current page data
         var mkdocs_page_name = "Stack";
         var mkdocs_page_input_path = "stack.md";
-        var mkdocs_page_url = null;
+        var mkdocs_page_url = "/Zen-UV/latest/stack/";
       </script>
     
     <!--[if lt IE 9]>
       <script src="../js/html5shiv.min.js"></script>
     <![endif]-->
       <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
-      <script>hljs.highlightAll();</script> 
+      <script>hljs.highlightAll();</script>
+   
+  
+    
+    <meta name="description" content="Stack matching UV shells to share texture space, select linked copies and unstack islands when they need separate texture areas.">
+    <meta property="og:title" content="Stack and Unstack UV Islands in Blender | Zen UV">
+    <meta property="og:description" content="Stack matching UV shells to share texture space, select linked copies and unstack islands when they need separate texture areas.">
+    <meta property="og:url" content="https://zenmastersteam.github.io/Zen-UV/latest/stack/">
+    <meta property="og:type" content="article">
+  
+
       <script async src="https://www.googletagmanager.com/gtag/js?id=G-7XHJ910WF8"></script>
       <script>
         window.dataLayer = window.dataLayer || [];
@@ -388,6 +399,8 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
               
+  
+  
                 <h1 id="stack">Stack<a class="headerlink" href="#stack" title="Permanent link"></a></h1>
 <p>The <strong>Stack</strong> system in Zen UV provides a comprehensive suite of tools for finding, grouping, and precisely aligning topologically identical UV islands. Stacking allows multiple duplicate mesh components to share the exact same UV space, significantly optimizing texture budget and increasing overall Texel Density.</p>
 <p>With the Stack system, you can:</p>
@@ -1312,6 +1325,55 @@ To maintain consistency across operators and display modes, the entire Stack Sys
 <p>Always perform primary automated stacking using <strong>Exact Match</strong>. Afterward, run a visual inspection (e.g., using <strong>Stack Types</strong> or <strong>Similar</strong> overlays) and stack any remaining unmatched elements using <strong>Topology &amp; Scale</strong> or <strong>Topology Only</strong> under manual control.</p>
 </div>
               
+  
+  
+    <aside id="further-reading" class="zen-guides" aria-label="Further reading">
+      <div class="zen-guides-grid">
+        
+          <div>
+            <h2>Related Guides</h2>
+            <ul>
+              
+                <li><a href="../select/">Select</a></li>
+              
+                <li><a href="../pack/">Pack</a></li>
+              
+            </ul>
+          </div>
+        
+        
+  
+    <div>
+      <h2>Common Issues</h2>
+      <ul>
+        
+          <li><a href="https://support.zenmasters.team/t/502">Check for folded or stretched faces after stacking</a></li>
+        
+      </ul>
+    </div>
+  
+
+      </div>
+      
+  
+    <div>
+      <h2>More Examples</h2>
+      <ul>
+        
+          <li><a href="https://support.zenmasters.team/t/532">Stack six cube faces onto one square</a></li>
+        
+          <li><a href="https://support.zenmasters.team/t/538">Pack stacked islands together</a></li>
+        
+          <li><a href="https://support.zenmasters.team/t/402">Unstack into separate tiles</a></li>
+        
+      </ul>
+    </div>
+  
+
+      <a class="zen-forum" href="https://support.zenmasters.team/c/zenuv/5">Browse the Zen UV support forum <span aria-hidden="true">→</span></a>
+    </aside>
+  
+
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
