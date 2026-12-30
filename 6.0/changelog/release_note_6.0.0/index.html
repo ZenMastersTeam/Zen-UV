@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://zenmastersteam.github.io/Zen-UV/latest/changelog/release_note_6.0.0/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+  <title>Zen UV 6.0.0 Release Notes</title>
+
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../extra.css" rel="stylesheet" />
+        <link href="../../recommended_addons.css" rel="stylesheet" />
+        <link href="../../css/version-select.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Version 6.0.0";
+        var mkdocs_page_input_path = "changelog\\release_note_6.0.0.md";
+        var mkdocs_page_url = "/Zen-UV/latest/changelog/release_note_6.0.0/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script>
+   
+  
+    
+    <meta name="description" content="Read the Zen UV 6.0.0 release notes for Blender, including the new Zen UV Packer engine, reworked Auto Seams &amp; Unwrap and Lock Pinned Islands.">
+    <meta property="og:title" content="Zen UV 6.0.0 Release Notes">
+    <meta property="og:description" content="Read the Zen UV 6.0.0 release notes for Blender, including the new Zen UV Packer engine, reworked Auto Seams &amp; Unwrap and Lock Pinned Islands.">
+    <meta property="og:url" content="https://zenmastersteam.github.io/Zen-UV/latest/changelog/release_note_6.0.0/">
+    <meta property="og:type" content="article">
+  
+
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-7XHJ910WF8"></script>
+      <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', "G-7XHJ910WF8");
+      </script>
+ <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"/><style>
+    html.glightbox-open { overflow: initial; height: 100%; }
+    .gslide-title { margin-top: 0px; user-select: text; }
+    .gslide-desc { color: #666; user-select: text; }
+    .gslide-image img { background: white; }</style> <script src="../../assets/javascripts/glightbox.min.js"></script></head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Zen UV 6.0 for Blender
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">Getting Started</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../..">Introduction</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../youtube_videos/">Learning Videos</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../installation/">Installation and Update</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../user_interface/">User Interface</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Tutorial</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../tutorial/">Step-by-Step Guide Examples</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >Emergency Light</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../tutorial/emergency_light/emergency_light_eng/">Emergency Light (EN)</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../tutorial/emergency_light/emergency_light_ukr/">Emergency Light (UA)</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../tutorial/emergency_light/emergency_light_rus/">Emergency Light (RU)</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Modules</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../adv_uv-maps/">Advanced UV Maps</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../seam_groups/">Seam Groups</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Unwrap</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../unwrap/">Unwrap</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../unwrap/zen_unwrap/">Zen Unwrap</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../unwrap/auto_unwrap/">Auto Unwrap</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../select/">Select</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Transform</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../transform_sys/panels_and_description/">Overview</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../transform_sys/independent_ops/">Independent Transform Operators</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../transform_sys/unified_transform_sys/">Unified Transform System</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../transform_sys/advanced_operators/">Advanced Transform</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../stack/">Stack</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../texel_density/">Texel Density</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../checker/">UV Checker</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../pack/">Pack</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../preferences/">Preferences</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../transform_tool/">Transform Tool</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../touch_tool/">Touch Tool</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../sticky_uv_editor/">Sticky UV Editor</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../favourites/">Favourites</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Trim Sheets</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../trimsheet/">Trim Sheets</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../trimsheet_creation/">Trim Sheet Management</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../trimsheet_operators/">Trimsheet Operators</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../trimsheet_hotspot/">Hotspot Mapping</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Additional</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../addon_prefs/">Addon Preferences</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../user_script/">User Script</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../help/">Help</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/">FAQs</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >Changelog</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../">Summary</a>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" href="#">Version 6.0.0</a>
+    <ul class="current">
+    <li class="toctree-l3"><a class="reference internal" href="#general">General</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#zen-uv-core-library">Zen UV Core Library</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#zen-draw-sys">Zen Draw Sys</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#unwrap-sys">Unwrap Sys</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#select-system">Select System</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#transform-system">Transform System</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#trimsheet">Trimsheet</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#pack">Pack</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#stack-system">Stack System</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#fixed">Fixed</a>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_5.4.1/">Version 5.4.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_5.4.0/">Version 5.4.0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_5.3.3/">Version 5.3.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_5.3.2/">Version 5.3.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_5.3.1/">Version 5.3.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_5.3.0/">Version 5.3.0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_5.2.1/">Version 5.2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_5.2.0/">Version 5.2.0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_5.1.0/">Version 5.1.0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_5.0.3/">Version 5.0.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_5.0.2/">Version 5.0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_5.0.1/">Version 5.0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_5.0.0/">Version 5.0.0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_4.5.4/">Version 4.5.4</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_4.5.2/">Version 4.5.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_4.5.1/">Version 4.5.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_4.5.0/">Version 4.5.0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_4.4.2/">Version 4.4.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_4.4.1/">Version 4.4.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_4.4.0/">Version 4.4</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_4.3/">Version 4.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_4.2.1/">Version 4.2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_4.2/">Version 4.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_4.1/">Version 4.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_4.0.1/">Version 4.0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_4.0/">Version 4.0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_3.1.1.0/">Version 3.1.0.4</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_3.1.0.2/">Version 3.1.0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_3.0.2/">Version 3.0.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_3.0.1/">Version 3.0.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_3.0/">Version 3.0</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_2.2.3/">Version 2.2.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_2.2.2/">Version 2.2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_2.2.1/">Version 2.2.1</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_2.2/">Version 2.2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_2.1.3/">Version 2.1.3</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_2.1/">Version 2.1 Stacks</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_2.0/">Version 2.0 Transform</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_1.92/">Version 1.92 Texel Density</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_1.9/">Version 1.9 Texture Checker</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_1.8/">Version 1.8</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../release_note_1.7/">Version 1.7</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../credits/">Credits</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../our_addons/">Our Add-ons</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../recommended_addons/">Recommended Add-ons</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Zen UV 6.0 for Blender</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Additional</li>
+          <li class="breadcrumb-item">Changelog</li>
+      <li class="breadcrumb-item active">Version 6.0.0</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+  
+  
+                <h1 id="version-600">Version 6.0.0<a class="headerlink" href="#version-600" title="Permanent link"></a></h1>
+<h3 id="general"><strong>General</strong><a class="headerlink" href="#general" title="Permanent link"></a></h3>
+<ul>
+<li>New pack engine: <strong>Zen UV Packer</strong>.</li>
+<li><strong>Lock Pinned Islands</strong> option for packing.</li>
+<li>Reworked <strong>Auto Seams &amp; Unwrap</strong>: new algorithms, native kernel, <strong>Checker Seams</strong> preview.</li>
+<li>New <strong>Select Longest Islands</strong> operator.</li>
+<li>Trim dimensions in the UV viewport.</li>
+<li>Zen UV Core Library updated to version <strong>3.0.0</strong>.</li>
+<li>Bug fixes and improvements.</li>
+</ul>
+<h3 id="zen-uv-core-library"><strong>Zen UV Core Library</strong><a class="headerlink" href="#zen-uv-core-library" title="Permanent link"></a></h3>
+<ul>
+<li>Zen UV now uses the Zen UV Core Library version <strong>3.0.0</strong>. It contains the <strong>Zen UV Packer</strong> kernel and the <strong>Auto Seams</strong> kernel. Please update the library to use these features.</li>
+</ul>
+<h3 id="zen-draw-sys"><strong>Zen Draw Sys</strong><a class="headerlink" href="#zen-draw-sys" title="Permanent link"></a></h3>
+<ul>
+<li>Added the <strong>Checker Seams</strong> 3D display mode: shows the UV checker and seams on an opaque surface in the 3D Viewport.</li>
+</ul>
+<h3 id="unwrap-sys"><strong>Unwrap Sys</strong><a class="headerlink" href="#unwrap-sys" title="Permanent link"></a></h3>
+<ul>
+<li><strong>Auto Seams &amp; Unwrap</strong> has been reworked:</li>
+<li>Added the <strong>Algorithm</strong> option: <strong>Balanced</strong>, <strong>Natural</strong>, <strong>Developable</strong>, <strong>Features</strong>, and <strong>Planarity</strong>.</li>
+<li><strong>Hard Surface</strong> and <strong>Organic</strong> modes now select the algorithm and its settings; <strong>Custom</strong> leaves everything to manual setup.</li>
+<li>Added new settings: <strong>Max Islands</strong>, <strong>Min Island Area %</strong>, <strong>Normal Smoothing</strong>, plus per-algorithm parameters (Island Size, Hide Seams, Fold Weight, Front, Developability, Merge Tolerance, Crease Weight, Seam Threshold, Seam Smoothing, Directions).</li>
+<li>Algorithm settings are grouped into a collapsible <strong>Settings</strong> panel that shows only the parameters of the selected algorithm.</li>
+<li>Added the <strong>Checker Seams</strong> toggle to preview the result right in the operator dialog.</li>
+<li>Seam calculation moved to the native Zen UV library, which makes it much faster on dense meshes.</li>
+<li><strong>Mark Seams / Sharp by UV Borders</strong> now take into account only selected faces when UV Sync Selection is off.</li>
+</ul>
+<h3 id="select-system"><strong>Select System</strong><a class="headerlink" href="#select-system" title="Permanent link"></a></h3>
+<ul>
+<li>Added the <strong>Select Longest Islands</strong> operator to select islands that can span the entire width of the UV Area and interfere with packing. It is available in the <strong>Pack</strong> panel.</li>
+<li><strong>Filter Islands by Property</strong>:</li>
+<li>Added the <strong>Selected Only</strong> option. When disabled, all islands are processed.</li>
+<li>Added the <strong>Island Max Dimension</strong> property (the longest side of the island regardless of its rotation).</li>
+<li>Added the <strong>Select Max Group</strong> option to automatically select the group with the largest values.</li>
+</ul>
+<h3 id="transform-system"><strong>Transform System</strong><a class="headerlink" href="#transform-system" title="Permanent link"></a></h3>
+<ul>
+<li>Added the <strong>Distribute &amp; Sort</strong> operator to the main Transform panel.</li>
+</ul>
+<h3 id="trimsheet"><strong>Trimsheet</strong><a class="headerlink" href="#trimsheet" title="Permanent link"></a></h3>
+<ul>
+<li>Added the ability to display trim dimensions in the UV viewport. The <strong>Dimensions</strong> option has three modes: <strong>Off</strong>, <strong>Active</strong>, and <strong>All</strong>. Values are shown in pixels or in UV units depending on the trim size mode.</li>
+</ul>
+<h3 id="pack"><strong>Pack</strong><a class="headerlink" href="#pack" title="Permanent link"></a></h3>
+<ul>
+<li>Added the <strong>Zen UV Packer</strong> pack engine, a built-in raster packer:</li>
+<li><strong>Precision</strong>: <strong>Shape (use holes)</strong> or <strong>Bounding box</strong>.</li>
+<li><strong>Rotation</strong>: <strong>90 degrees</strong>, <strong>Any Angle</strong> with <strong>Angle Step</strong>, or <strong>Orient</strong>.</li>
+<li><strong>Resolution</strong> and <strong>Extra Passes</strong> to balance quality and speed.</li>
+<li><strong>Scale</strong> to fill the target area (UV Area, trim, UDIM tile) or keep the island size.</li>
+<li>Added the <strong>Arrange Islands</strong> operator (Zen UV Packer engine): sorts islands so that islands of one part of the model are placed next to each other.</li>
+<li>Added the <strong>Lock Pinned Islands</strong> option: islands with pinned UVs stay in place and other islands are packed around them. Supported by the Blender, UVPackmaster, and Zen UV Packer engines.</li>
+<li><strong>Average Islands Scale</strong> skips pinned islands when <strong>Lock Pinned Islands</strong> is enabled.</li>
+<li>Added the <strong>Scale</strong> option for the <strong>Blender</strong> pack engine. When disabled, islands keep their size during packing.</li>
+<li><strong>Lock Overlapping</strong> is now automatically disabled for the Blender pack engine when <strong>Average Islands Scale</strong> is enabled or when packing <strong>Outside Trims</strong>, since these combinations produced incorrect results.</li>
+<li>Pack engines are displayed with icons in the engine list.</li>
+<li>Reworked the pack <strong>Margin</strong>: values in pixels and in units are kept in sync.</li>
+<li>Pack results and errors are now reported in the status bar; Blender pack errors show the actual reason.</li>
+</ul>
+<h3 id="stack-system"><strong>Stack System</strong><a class="headerlink" href="#stack-system" title="Permanent link"></a></h3>
+<ul>
+<li>Improved detection of stacked islands: islands are compared by their UV outline instead of the bounding box.</li>
+<li><strong>Stack All (Exact)</strong> is available only when the global matching mode is <strong>Exact</strong>.</li>
+<li><strong>Select Similar</strong> keeps the current selection and shows a message when no similar islands are found.</li>
+</ul>
+<h3 id="fixed"><strong>Fixed</strong><a class="headerlink" href="#fixed" title="Permanent link"></a></h3>
+<ul>
+<li>Fixed <strong>World Orient</strong> turning flipped islands upside down.</li>
+<li>Fixed the <strong>Select Elements By Index</strong> operator working only with the active object; it now handles multi-object selection.</li>
+<li>Fixed <strong>UVPackmaster</strong> packing running in asynchronous mode when launched from the <strong>Pack</strong> panel.</li>
+<li>Fixed an error in <strong>Select Stretched Faces</strong> when an object has no active UV map.</li>
+<li>Fixed an error in <strong>Zen Unwrap</strong> in <strong>Selection</strong> mode in Blender versions below 5.0.</li>
+<li>Fixed a <code>KeyError</code> in the <strong>Stack System</strong> when matching UV coordinates.</li>
+<li>Fixed pack changing the selection of objects that do not take part in packing, and the selection of pack-excluded islands.</li>
+<li>Fixed <strong>Blender</strong> pack failing when the active object is not among the packed objects.</li>
+<li>Fixed <strong>Select by Texel Density</strong> and <strong>Select by Size</strong> using outdated data on Redo or when called from a script or hotkey.</li>
+<li>Fixed detection of stacked islands in Texel Density operators.</li>
+<li>Fixed errors in Texel Density operators when an object has no active UV map.</li>
+<li>Fixed errors in <strong>Sticky UV Editor</strong> operators when called from a script or hotkey.</li>
+<li>Fixed an error when moving the first or the last item in the <strong>Trims</strong>, <strong>Trim Tags</strong>, and <strong>TD Presets</strong> lists.</li>
+<li>Fixed <strong>Mark Seams</strong> with Live Unwrap when unwrap is not available in the current context.</li>
+</ul>
+              
+  
+  
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../" class="btn btn-neutral float-left" title="Summary"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../release_note_5.4.1/" class="btn btn-neutral float-right" title="Version 5.4.1">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p><p>Copyright &copy; 2024-2025 <a href="https://zenmasters.team/">Zen Masters</a></p></p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../release_note_5.4.1/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../recommended_addons.js"></script>
+      <script src="../../search/main.js"></script>
+      <script src="../../js/version-select.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+</script></body>
+</html>
