@@ -56,7 +56,7 @@
     <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
     <div class="wy-side-scroll">
       <div class="wy-side-nav-search">
-          <a href=".." class="icon icon-home"> Zen UV 5.4 for Blender
+          <a href=".." class="icon icon-home"> Zen UV 6.0 for Blender
         </a><div role="search">
   <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
       <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
@@ -136,6 +136,10 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#calculate-recommended-margin">Calculate Recommended Margin</a>
     </li>
+    <li class="toctree-l2"><a class="reference internal" href="#arrange-islands">Arrange Islands</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#select-longest-islands">Select Longest Islands</a>
+    </li>
     <li class="toctree-l2"><a class="reference internal" href="#uv-coverage">UV Coverage</a>
         <ul>
     <li class="toctree-l3"><a class="reference internal" href="#get-uv-coverage">Get UV Coverage</a>
@@ -148,6 +152,8 @@
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#pack-engine-preferences">Pack Engine Preferences</a>
         <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#margin-in-px">Margin in px</a>
+    </li>
     <li class="toctree-l4"><a class="reference internal" href="#texture-size">Texture Size</a>
     </li>
     <li class="toctree-l4"><a class="reference internal" href="#average-islands-scale">Average Islands Scale</a>
@@ -156,15 +162,41 @@
     </li>
     <li class="toctree-l4"><a class="reference internal" href="#pack-selected-islands">Pack Selected Islands</a>
     </li>
+    <li class="toctree-l4"><a class="reference internal" href="#lock-pinned-islands">Lock Pinned Islands</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scale">Scale</a>
+    </li>
     <li class="toctree-l4"><a class="reference internal" href="#fixed-scale">Fixed Scale</a>
     </li>
     <li class="toctree-l4"><a class="reference internal" href="#lock-overlapping">Lock Overlapping</a>
     </li>
     <li class="toctree-l4"><a class="reference internal" href="#packing-mode">Packing Mode</a>
     </li>
+    <li class="toctree-l4"><a class="reference internal" href="#non-square-packing">Non - Square Packing</a>
+    </li>
     <li class="toctree-l4"><a class="reference internal" href="#pack-to">Pack To</a>
     </li>
     <li class="toctree-l4"><a class="reference internal" href="#margin-method">Margin Method</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#zen-uv-packer-preferences">Zen UV Packer Preferences</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#precision">Precision</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#rotation">Rotation</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#angle-step">Angle Step</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#orient">Orient</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#further-orient">Further Orient</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#resolution">Resolution</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#extra-passes">Extra Passes</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#min-overlap">Min Overlap</a>
     </li>
         </ul>
     </li>
@@ -231,6 +263,8 @@
                   <li class="toctree-l1"><a class="reference internal" >Changelog</a>
     <ul>
                 <li class="toctree-l2"><a class="reference internal" href="../changelog/">Summary</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../changelog/release_note_6.0.0/">Version 6.0.0</a>
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../changelog/release_note_5.4.1/">Version 5.4.1</a>
                 </li>
@@ -332,7 +366,7 @@
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
       <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="..">Zen UV 5.4 for Blender</a>
+          <a href="..">Zen UV 6.0 for Blender</a>
         
       </nav>
       <div class="wy-nav-content">
@@ -360,10 +394,16 @@
 <hr />
 <h3 id="pack-islands">Pack Islands<a class="headerlink" href="#pack-islands" title="Permanent link"></a></h3>
 <p>Pack all Islands using selected <a href="./#pack-engine"><strong>Pack Engine</strong></a>.</p>
+<p>The result of packing, or the reason why it failed, is shown in the Blender status bar.</p>
 <hr />
 <h3 id="margin">Margin<a class="headerlink" href="#margin" title="Permanent link"></a></h3>
 <p>Set space between Islands for Pack Islands operation.
 If you want to display Margin in UV Editor use <strong>Display UV Borders</strong> operator. </p>
+<p>Margin can be set in pixels or in UV units. Use <strong>Margin in px</strong> option in the <a href="./#pack-engine"><strong>Pack Engine</strong></a> panel to switch between them. Both values are kept in sync: Margin in pixels is calculated from the <a href="./#texture-size"><strong>Texture Size</strong></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>UV-Packer Pack Engine uses its own <strong>Padding</strong> value in conventional units. Not percentages or pixels.</p>
+</div>
 <p><a class="glightbox" href="../img/gifs/pack_operators/Pack_Margin.gif" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img alt="Pack_Margin" src="../img/gifs/pack_operators/Pack_Margin.gif" /></a></p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
@@ -381,6 +421,10 @@ If you want to display Margin in UV Editor use <strong>Display UV Borders</stron
 <hr />
 <h3 id="calculate-recommended-margin">Calculate Recommended Margin<a class="headerlink" href="#calculate-recommended-margin" title="Permanent link"></a></h3>
 <p>Calculates suggested margin based on the image size.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The button is located to the right of the <strong>Margin</strong> field and is available only in UV Editor.</p>
+</div>
 <div class="admonition properties">
 <p class="admonition-title">Properties</p>
 <p><a class="glightbox" href="../img/screen/pack/calc_margin_op_prop.png" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img alt="Calc Margin" src="../img/screen/pack/calc_margin_op_prop.png" /></a></p>
@@ -395,6 +439,37 @@ If you want to display Margin in UV Editor use <strong>Display UV Borders</stron
 <li><strong>Custom Height</strong> - Height of the custom image in pixels.</li>
 <li><strong>Recommended Margin (Pixels)</strong> - Suggested UV margin based on the image size.</li>
 <li><strong>Recommended Margin (Units)</strong> - Suggested UV margin in UV units based on the image size.</li>
+</ul>
+<hr />
+<h3 id="arrange-islands">Arrange Islands<a class="headerlink" href="#arrange-islands" title="Permanent link"></a></h3>
+<p>Sort UV Islands: Islands of one part of the model are placed next to each other.</p>
+<ul>
+<li><strong>Group By</strong> - How Islands are combined into groups.<ul>
+<li><em>Mesh Parts</em> - Islands that are connected in 3D (share vertices) form a group.</li>
+<li><em>3D Proximity</em> - Islands whose centres are close in 3D form a group.</li>
+</ul>
+</li>
+<li><strong>Group Size</strong> - Size of a group, in percent of the model size. Used in <em>3D Proximity</em> mode.</li>
+<li><strong>Selected Only</strong> - Arrange only the selected Islands. The other Islands are not taken into account.</li>
+<li><strong>Separate Groups</strong> - Every group takes its own rectangle. When disabled, groups may fill the free space of each other (denser).</li>
+<li><strong>Group Margin</strong> - Additional space between the groups. It is added to <a href="./#margin"><strong>Margin</strong></a>, which stays the space between the Islands of one group. Displayed in pixels or in units depending on <strong>Margin in px</strong> option.</li>
+<li><strong>Rotate</strong> - Allow 90 degree rotation of Islands and groups.</li>
+<li><strong>Scale</strong> - Scale the result to fill the UV Area. When disabled, Islands keep their size, what does not fit goes outside the area.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Available only for Zen UV Packer Pack Engine.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Islands with pinned UVs stay in place if <a href="./#lock-pinned-islands"><strong>Lock Pinned Islands</strong></a> is enabled.</p>
+</div>
+<hr />
+<h3 id="select-longest-islands">Select Longest Islands<a class="headerlink" href="#select-longest-islands" title="Permanent link"></a></h3>
+<p>Select the longest UV Islands. Island rotation is taken into account.</p>
+<p>Such Islands can span the entire width of the UV Area and interfere with packing. Select them to cut them into smaller pieces or to place them manually before packing.</p>
+<ul>
+<li><strong>Tolerance</strong> - How much shorter than the longest Island an Island may be to get selected.</li>
 </ul>
 <hr />
 <h3 id="uv-coverage">UV Coverage<a class="headerlink" href="#uv-coverage" title="Permanent link"></a></h3>
@@ -443,12 +518,17 @@ If you want to display Margin in UV Editor use <strong>Display UV Borders</stron
 <p><a class="glightbox" href="../img/screen/pack/pack_engine.png" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img alt="" src="../img/screen/pack/pack_engine.png" /></a></p>
 </div>
 <h3 id="supported-pack-engines">Supported Pack Engines<a class="headerlink" href="#supported-pack-engines" title="Permanent link"></a></h3>
-<p>Zen UV supports three Pack engines:</p>
+<p>Zen UV supports four Pack engines:</p>
 <ul>
 <li><strong>Blender Pack</strong></li>
 <li><a href="https://uvpackmaster.com"><strong>UV Packmaster</strong></a></li>
 <li><a href="https://www.uv-packer.com/"><strong>UV Packer</strong></a></li>
+<li><strong>Zen UV Packer</strong> - built-in Zen UV raster packer.</li>
 </ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Zen UV Packer</strong> requires the <a href="../installation/#zen-uv-core-library"><strong>Zen UV Core Library</strong></a> version 3.0.0 or higher.</p>
+</div>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <p>If you want to use specific <strong>UV Packmaster Pack Engine</strong> features that are not present in Zen UV interface you can transfer existing settings to UVPackmaster using this <strong>Transfer settings</strong> button.</p>
@@ -461,7 +541,7 @@ If you want to display Margin in UV Editor use <strong>Display UV Borders</stron
 </div>
 <hr />
 <h3 id="pack-engine-preferences">Pack Engine Preferences<a class="headerlink" href="#pack-engine-preferences" title="Permanent link"></a></h3>
-<p>The main preferences of each Pack Engine are placed in Zen UV interface. To use all the preferences please go to the main interface of the engine (UV Packer, UV Packmaster). </p>
+<p>The main preferences of each Pack Engine are placed in Zen UV interface. To use all the preferences please go to the main interface of the engine (UV Packer, UV Packmaster). All the preferences of <strong>Zen UV Packer</strong> are placed in Zen UV interface and described in the <a href="./#zen-uv-packer-preferences"><strong>Zen UV Packer Preferences</strong></a> section.</p>
 <p>Below listed preferences from all Pack Engines. If you want to obtain information about Specific preferences for some engine, please refer to the documentation of the corresponding engine.</p>
 <div class="admonition subpanel">
 <p class="admonition-title">Subpanel</p>
@@ -471,6 +551,7 @@ If you want to display Margin in UV Editor use <strong>Display UV Borders</stron
 <th>Blender</th>
 <th>UVPackmaster</th>
 <th>UV-Packer</th>
+<th>Zen UV Packer</th>
 </tr>
 </thead>
 <tbody>
@@ -478,12 +559,23 @@ If you want to display Margin in UV Editor use <strong>Display UV Borders</stron
 <td><a class="glightbox" href="../img/screen/pack/pack_engine_blender.png" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img alt="" src="../img/screen/pack/pack_engine_blender.png" /></a></td>
 <td><a class="glightbox" href="../img/screen/pack/pack_engine_uvpackmaster.png" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img alt="" src="../img/screen/pack/pack_engine_uvpackmaster.png" /></a></td>
 <td><a class="glightbox" href="../img/screen/pack/pack_engine_uvpacker.png" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img alt="" src="../img/screen/pack/pack_engine_uvpacker.png" /></a></td>
+<td><a class="glightbox" href="../img/screen/pack/pack_engine_zenuvpacker.png" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img alt="" src="../img/screen/pack/pack_engine_zenuvpacker.png" /></a></td>
 </tr>
 </tbody>
 </table>
 </div>
+<h4 id="margin-in-px">Margin in px<a class="headerlink" href="#margin-in-px" title="Permanent link"></a></h4>
+<p>Display <a href="./#margin"><strong>Margin</strong></a> in pixels for Pack Islands operation. When disabled, Margin is displayed in UV units.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Not available for UV-Packer Pack Engine.</p>
+</div>
 <h4 id="texture-size">Texture Size<a class="headerlink" href="#texture-size" title="Permanent link"></a></h4>
 <p>Texture Size preset, works in pair with <a href="./#margin"><strong>Margin</strong></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Not available for UVPackmaster Pack Engine.</p>
+</div>
 <h4 id="average-islands-scale">Average Islands Scale<a class="headerlink" href="#average-islands-scale" title="Permanent link"></a></h4>
 <p>Average Islands Scale before Pack Islands operation.</p>
 <p><a class="glightbox" href="../img/gifs/pack_operators/Pack_Average_Scale.gif" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img alt="Pack_Average_Scale" src="../img/gifs/pack_operators/Pack_Average_Scale.gif" /></a></p>
@@ -492,15 +584,33 @@ If you want to display Margin in UV Editor use <strong>Display UV Borders</stron
 <p><a class="glightbox" href="../img/gifs/pack_operators/Pack_Rotate_Islands.gif" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img alt="Pack_Rotate_Islands" src="../img/gifs/pack_operators/Pack_Rotate_Islands.gif" /></a></p>
 <h4 id="pack-selected-islands">Pack Selected Islands<a class="headerlink" href="#pack-selected-islands" title="Permanent link"></a></h4>
 <p>Pack only Selected Islands.</p>
+<h4 id="lock-pinned-islands">Lock Pinned Islands<a class="headerlink" href="#lock-pinned-islands" title="Permanent link"></a></h4>
+<p>Keep Islands with pinned UVs in place during Pack. Other Islands are packed around them.</p>
+<p><a href="./#average-islands-scale"><strong>Average Islands Scale</strong></a> skips pinned Islands when this option is enabled.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The option is always enabled and can not be changed:</p>
+<ul>
+<li>for UV-Packer Pack Engine - pinned Islands are never moved;</li>
+<li>for Blender and UVPackmaster Pack Engine when packing <strong>Outside Trims</strong>.</li>
+</ul>
+</div>
+<h4 id="scale">Scale<a class="headerlink" href="#scale" title="Permanent link"></a></h4>
+<p>Scale Islands to fill the target area (UV Area, Trim, UDIM tile). When disabled, Islands keep their size during Pack.</p>
+<p>Use this option disabled if you have already set the <a href="../texel_density/">Texel Density</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Available only for Blender and Zen UV Packer Pack Engine. UVPackmaster Pack Engine has the same setting inverted - <a href="./#fixed-scale"><strong>Fixed Scale</strong></a>.</p>
+</div>
 <h4 id="fixed-scale">Fixed Scale<a class="headerlink" href="#fixed-scale" title="Permanent link"></a></h4>
-<p>Do not scale Islands during Pack. </p>
+<p>Do not scale Islands during Pack. Packer will return an error if UV Islands can&rsquo;t fit into the packing box.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Available only for UVPackmaster Pack Engine.</p>
 </div>
 <h4 id="lock-overlapping">Lock Overlapping<a class="headerlink" href="#lock-overlapping" title="Permanent link"></a></h4>
 <p>Lock overlapping Islands during Pack. 
-UVPackmaster has extra settings:</p>
+UVPackmaster and Zen UV Packer have extra settings:</p>
 <table>
 <thead>
 <tr>
@@ -525,7 +635,11 @@ UVPackmaster has extra settings:</p>
 </table>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Available only for Blender and UVPackmaster Pack Engine.</p>
+<p>Available only for Blender, UVPackmaster and Zen UV Packer Pack Engine.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>For Blender Pack Engine <strong>Lock Overlapping</strong> is automatically disabled when <strong>Average Islands Scale</strong> is enabled or when packing <strong>Outside Trims</strong>, since these combinations produce incorrect results.</p>
 </div>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
@@ -564,13 +678,19 @@ More information you can find <a href="https://uvpackmaster.com/doc3/blender/3.2
 <p class="admonition-title">Note</p>
 <p>Available only for UVPackmaster Pack Engine.</p>
 </div>
+<h4 id="non-square-packing">Non - Square Packing<a class="headerlink" href="#non-square-packing" title="Permanent link"></a></h4>
+<p>Take into consideration the ratio of the active texture dimensions during packing which enables packing for a non-square texture.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Available only for UVPackmaster Pack Engine version 4 or higher.</p>
+</div>
 <hr />
 <h4 id="pack-to">Pack To<a class="headerlink" href="#pack-to" title="Permanent link"></a></h4>
 <p>Determines the target destination boundary where UV islands will be organized during a packing operation. </p>
 <p>Instead of forcing all UVs into the default <code>0–1</code> UV space, <strong>Pack To</strong> allows you to route islands into specific sub-regions, such as inside or outside Trim Sheet frames, or into a targeted UDIM tile. This is essential for workflows that combine trim sheets with unique UVs, preventing packed geometry from overlapping dedicated trim regions or sending un-trimmed details directly into specific tile spaces.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Available only for Blender and UVPackmaster Pack Engine.</p>
+<p>Available only for Blender, UVPackmaster and Zen UV Packer Pack Engine.</p>
 </div>
 <table>
 <thead>
@@ -589,7 +709,7 @@ More information you can find <a href="https://uvpackmaster.com/doc3/blender/3.2
 <li><strong>Default</strong> — Standard UV layout packing within the default <code>0–1</code> UV space.</li>
 <li><strong>Inside Trim</strong> — Restricts UV islands strictly within the boundary of the active Trim.</li>
 <li><strong>Outside Trims</strong> — Places UV islands into the remaining space outside active and selected Trim region(s), protecting existing trim assignments from overlaps.</li>
-<li><strong>Active UDIM</strong> — Packs islands into the active UDIM image tile or the UDIM grid tile where the 2D Cursor is currently located.</li>
+<li><strong>Active UDIM</strong> — Packs islands into the active UDIM image tile or the UDIM grid tile where the 2D Cursor is currently located. Zen UV Packer uses the active tile of the tiled image opened in UV Editor; if there is no tiled image, the first tile (1001) is used.</li>
 </ul>
 </li>
 </ul>
@@ -601,6 +721,103 @@ More information you can find <a href="https://uvpackmaster.com/doc3/blender/3.2
 <p class="admonition-title">Note</p>
 <p>Available only for Blender Pack Engine.</p>
 </div>
+<hr />
+<h3 id="zen-uv-packer-preferences">Zen UV Packer Preferences<a class="headerlink" href="#zen-uv-packer-preferences" title="Permanent link"></a></h3>
+<p>Preferences specific to the <strong>Zen UV Packer</strong> Pack Engine.</p>
+<h4 id="precision">Precision<a class="headerlink" href="#precision" title="Permanent link"></a></h4>
+<p>Determines how the shape of an Island is treated during Pack.</p>
+<table>
+<thead>
+<tr>
+<th>Options</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shape (use holes)</td>
+<td>Use the real Island footprint. Small Islands fill holes in big ones</td>
+</tr>
+<tr>
+<td>Bounding box</td>
+<td>Treat Islands as rectangles</td>
+</tr>
+</tbody>
+</table>
+<h4 id="rotation">Rotation<a class="headerlink" href="#rotation" title="Permanent link"></a></h4>
+<p>Determines how Islands can be rotated during Pack.</p>
+<table>
+<thead>
+<tr>
+<th>Options</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>90 degrees</td>
+<td>Allow 90 degree rotation</td>
+</tr>
+<tr>
+<td>Any Angle</td>
+<td>Islands that are not axis-aligned are also turned to their minimal bounding rectangle</td>
+</tr>
+<tr>
+<td>Orient</td>
+<td>Turn the Islands the way chosen in <a href="./#orient"><strong>Orient</strong></a> before packing</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Available only if <a href="./#rotate-islands"><strong>Rotate Islands</strong></a> is enabled.</p>
+</div>
+<h4 id="angle-step">Angle Step<a class="headerlink" href="#angle-step" title="Permanent link"></a></h4>
+<p>Rotation step for <em>Any Angle</em> mode. 90 means only the alignment angle is used, this is the best value for most models. Smaller steps are slower and rarely better.</p>
+<h4 id="orient">Orient<a class="headerlink" href="#orient" title="Permanent link"></a></h4>
+<p>Determines how the Islands are turned before packing in <em>Orient</em> mode.</p>
+<table>
+<thead>
+<tr>
+<th>Options</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Axis Aligned</td>
+<td>Turn every Island to its minimal bounding rectangle. The packer may still flip it by 90 degrees</td>
+</tr>
+<tr>
+<td>Axis Aligned Horizontal</td>
+<td>Minimal bounding rectangle, the long side along U. Not turned afterwards</td>
+</tr>
+<tr>
+<td>Axis Aligned Vertical</td>
+<td>Minimal bounding rectangle, the long side along V. Not turned afterwards</td>
+</tr>
+<tr>
+<td>World Orient</td>
+<td>Turn every Island so that the world&rsquo;s up (+Z, for flat Islands +Y) points along +V. Not turned afterwards</td>
+</tr>
+</tbody>
+</table>
+<h4 id="further-orient">Further Orient<a class="headerlink" href="#further-orient" title="Permanent link"></a></h4>
+<p>After <em>World Orient</em>, turn every Island on to the nearest axis, so its minimal bounding rectangle becomes axis aligned.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Available only for <em>World Orient</em> mode.</p>
+</div>
+<h4 id="resolution">Resolution<a class="headerlink" href="#resolution" title="Permanent link"></a></h4>
+<p>Raster grid size. Higher is more precise but slower.</p>
+<h4 id="extra-passes">Extra Passes<a class="headerlink" href="#extra-passes" title="Permanent link"></a></h4>
+<p>Extra attempts to tighten the layout. Each costs about one more packing run.</p>
+<h4 id="min-overlap">Min Overlap<a class="headerlink" href="#min-overlap" title="Permanent link"></a></h4>
+<p>Share of the smaller Island that must be covered by another Island to lock them together. Low values chain many Islands into one huge Stack.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Available only if <a href="./#lock-overlapping"><strong>Lock Overlapping</strong></a> is set to <em>Any Part</em>.</p>
+</div>
 <h2 id="excluded-system">Excluded System<a class="headerlink" href="#excluded-system" title="Permanent link"></a></h2>
 <p>System for managing Islands excluded from Pack.</p>
 <div class="admonition panel">
@@ -609,7 +826,7 @@ More information you can find <a href="https://uvpackmaster.com/doc3/blender/3.2
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Available only for Blender and UVPackmaster Pack Engine.</p>
+<p>Not available for UV-Packer Pack Engine.</p>
 </div>
 <h3 id="offset-excluded">Offset Excluded<a class="headerlink" href="#offset-excluded" title="Permanent link"></a></h3>
 <p>Move Islands tagged as Excluded from Packing out of UV Area.</p>
