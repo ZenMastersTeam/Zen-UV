@@ -1,4 +1,4 @@
-site_name: Zen UV 5.4 for Blender
+site_name: Zen UV 6.0 for Blender
 site_url: https://zenmastersteam.github.io/Zen-UV/
 site_description: Zen UV for Blender Documentation
 hooks:
@@ -49,6 +49,7 @@ nav:
         - FAQs: troubleshooting.md
         - Changelog:
             - Summary: changelog.md
+            - Version 6.0.0: changelog/release_note_6.0.0.md
             - Version 5.4.1: changelog/release_note_5.4.1.md
             - Version 5.4.0: changelog/release_note_5.4.0.md
             - Version 5.3.3: changelog/release_note_5.3.3.md

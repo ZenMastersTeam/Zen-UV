@@ -1,4 +1,5 @@
 # Version labels come from navigation, including the historic 3.1.0.4 filename mismatch.
+"6.0.0": the new Zen UV Packer engine, reworked Auto Seams & Unwrap and Lock Pinned Islands
 "5.4.1": Blender 5.3 compatibility, floating panels and performance improvements
 "5.4.0": the new Stack system, Pack Outside Trims and automatic seam creation
 "5.3.3": fixes for presets, text blocks in Favourites and manual overlay updates
